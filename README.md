@@ -1,7 +1,8 @@
 <div align="center">
-  <img src="public/logo.png" alt="JobPilot Logo" width="220" />
+  <img src="public/readme/jobpilot-banner.jpg" alt="JobPilot — AI-Powered Job Search, Resume Builder & Company Research" width="100%" />
 
-  <h3>AI-Powered Job Discovery, Match Scoring & Company Research</h3>
+  <br />
+  <br />
 
   <p>
     A full-stack personal job-hunting assistant built with Next.js, GPT-4o, InsForge, Adzuna, and Browserbase/Stagehand.
