@@ -70,6 +70,22 @@ Sign In (Google / GitHub)
 
 ---
 
+## Documentation
+
+In-depth architecture and codebase documentation lives in the [`Docs/`](Docs/) folder:
+
+| Guide | Description |
+| --- | --- |
+| [Documentation Index](Docs/README.md) | System overview, verified tech stack, high-level Mermaid architecture, and directory map |
+| [01 · Architecture & File Connections](Docs/01-architecture-and-file-connections.md) | Import graph, reverse dependency map, API caller map, and unused files |
+| [02 · Auth & Routing](Docs/02-auth-and-routing.md) | OAuth PKCE flow, `proxy.ts` guard, session cookies, and route protection |
+| [03 · Profile & Resume Pipeline](Docs/03-profile-and-resume-pipeline.md) | Profile editor, Server Actions, completion scoring, PDF upload, extraction, generation, and download |
+| [04 · Job Search & AI Matching](Docs/04-job-search-and-ai-matching.md) | Adzuna search pipeline, GPT-4o batch scoring, `agent_runs`, filtering, and pagination |
+| [05 · Company Research Agent](Docs/05-company-research-agent.md) | Job details page, Browserbase/Stagehand crawl pipeline, Zod schemas, and fallback dossier |
+| [06 · Dashboard, Analytics & Database](Docs/06-dashboard-analytics-and-database.md) | Dashboard stats & charts, PostHog telemetry, PostgreSQL schema, RLS policies, and triggers |
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -90,6 +106,7 @@ Sign In (Google / GitHub)
 
 ```text
 job_pilot/
+├── Docs/                       # In-depth architecture & module documentation
 ├── actions/
 │   └── profile.ts              # Server actions: saveProfile, uploadResume, extractProfile
 ├── agent/
@@ -142,6 +159,7 @@ All tables live in PostgreSQL (InsForge) with Row-Level Security scoped to `auth
 | `GET` | `/api/jobs` | Returns paginated jobs (`search`, `matchFilter`, `sortOption`, `page`) |
 | `POST` | `/api/resume/generate` | Generates a polished resume PDF from profile data and uploads it to storage |
 | `GET` | `/api/resume/download` | Streams the authenticated user's stored resume PDF |
+| `GET` | `/api/auth/oauth/[provider]` | Starts Google or GitHub PKCE OAuth sign-in flow |
 | `GET` | `/api/auth/logout` | Signs the user out and clears session |
 | `POST` | `/api/auth/refresh` | Refreshes the InsForge auth session |
 
