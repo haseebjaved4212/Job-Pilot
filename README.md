@@ -1,123 +1,178 @@
 <div align="center">
-  <br />
-    <a href="https://youtu.be/9dKA2hq4vf0" target="_blank">
-      <img src="public/readme/readme-hero.webp" alt="Project Banner">
-    </a>
-  <br />
+  <img src="public/logo.png" alt="JobPilot Logo" width="220" />
 
-  <div>
-<img src="https://img.shields.io/badge/-Next.js-black?style=for-the-badge&logo=Next.js&logoColor=white" />
-<img src="https://img.shields.io/badge/-TypeScript-3178C6?style=for-the-badge&logo=TypeScript&logoColor=white" />
-<img src="https://img.shields.io/badge/-Tailwind%20CSS-06B6D4?style=for-the-badge&logo=Tailwind%20CSS&logoColor=white" />
-<img src="https://img.shields.io/badge/-shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white" />
-<br />
-<img src="https://img.shields.io/badge/-OpenAI%20GPT--4o-412991?style=for-the-badge&logo=OpenAI&logoColor=white" />
-<img src="https://img.shields.io/badge/-Stagehand-orange?style=for-the-badge" />
-<img src="https://img.shields.io/badge/-Browserbase-000000?style=for-the-badge" />
-<img src="https://img.shields.io/badge/-InsForge-darkgreen?style=for-the-badge" />
+  <h3>AI-Powered Job Discovery, Match Scoring & Company Research</h3>
 
-  </div>
+  <p>
+    A full-stack personal job-hunting assistant built with Next.js, GPT-4o, InsForge, Adzuna, and Browserbase/Stagehand.
+    <br />
+    Set up your profile once, discover matching IT roles, generate a clean PDF resume, and research companies before you apply.
+  </p>
 
-  <h3 align="center">JobPilot | Match-tracking AI Agent</h3>
-
-   <div align="center">
-     Build this project step by step with our detailed tutorial on <a href="https://www.youtube.com/watch?v=XUkNR-JfHwo" target="_blank"><b>JavaScript Mastery</b></a> YouTube. Join the JSM family!
-    </div>
+  <p>
+    <img src="https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js 16" />
+    <img src="https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
+    <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5" />
+    <img src="https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+    <br />
+    <img src="https://img.shields.io/badge/OpenAI-GPT--4o-412991?style=for-the-badge&logo=openai&logoColor=white" alt="OpenAI GPT-4o" />
+    <img src="https://img.shields.io/badge/InsForge-Postgres%20%2B%20Auth-166534?style=for-the-badge" alt="InsForge" />
+    <img src="https://img.shields.io/badge/Browserbase-Stagehand-EA580C?style=for-the-badge" alt="Browserbase Stagehand" />
+    <img src="https://img.shields.io/badge/PostHog-Analytics-1D4AFF?style=for-the-badge&logo=posthog&logoColor=white" alt="PostHog" />
+  </p>
 </div>
- 
-## 📋 <a name="table">Table of Contents</a>
 
-1. ✨ [Introduction](#introduction)
-2. ⚙️ [Tech Stack](#tech-stack)
-3. 🔋 [Features](#features)
-4. 🤸 [Quick Start](#quick-start)
-5. 🔗 [Assets](#links)
-6. 🚀 [More](#more)
+---
 
-## 🚨 Tutorial
+## Overview
 
-This repository contains the code corresponding to an in-depth tutorial available on our YouTube channel, <a href="https://www.youtube.com/@javascriptmastery/videos" target="_blank"><b>JavaScript Mastery</b></a>.
+Job hunting involves a lot of repetitive prep work: scanning dozens of job postings, figuring out whether your skills actually line up, and researching each company before hitting apply.
 
-If you prefer visual learning, this is the perfect resource for you. Follow our tutorial to learn how to build projects like these step-by-step in a beginner-friendly manner!
+**JobPilot** streamlines that workflow into one workspace:
 
-<a href="https://youtu.be/9dKA2hq4vf0" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/1736fca5-a031-4854-8c09-bc110e3bc16d" /></a>
+1. Build your career profile manually or auto-fill it from an uploaded PDF resume.
+2. Search live IT roles through the Adzuna API and score every job `0–100` against your profile using GPT-4o.
+3. Review a transparent match breakdown with matched skills, missing skills, and reasoning.
+4. Run an on-demand **Company Research Agent** powered by Browserbase and Stagehand to inspect a company's public website and generate an interview-ready briefing dossier.
+5. Track your search activity and score trends on a clean analytics dashboard.
 
-## <a name="introduction">✨ Introduction</a>
+---
 
-JobPilot is an autonomous, full-stack AI agent that transforms how technical job seekers find work by simultaneously browsing LinkedIn, Wellfound, and YC Jobs to discover, score, and apply to roles. Powered by Next.js, GPT-4o, and Browserbase/Stagehand automation, the app dynamically customizes resumes and executes real browser application forms autonomously. More than just a utility, JobPilot serves as a masterclass in modern agentic engineering, utilizing five core open-source skills—/architect, /remember, /review, /recover, and /imprint—to demonstrate how a single developer with a structured system can rapidly ship durable, production-grade AI software.
+## Key Features
 
-An experimental Browserbase/Stagehand apply path is included for review — see [BROWSERBASE_REPORT.md](BROWSERBASE_REPORT.md) for full details on what was attempted and where it currently stands.
+- **OAuth Authentication (InsForge Auth)** — Sign in with Google or GitHub. Protected routes (`/dashboard`, `/find-jobs`, `/profile`) are guarded and session-refreshed by `proxy.ts`.
+- **Profile Management & AI Resume Parsing** — Save contact details, work history, education, skills, industries, target roles, salary expectations, and work preferences. Upload a PDF resume (up to 2 MB) to private InsForge storage and optionally extract structured fields with `pdf-parse` + GPT-4o.
+- **AI Resume PDF Generation** — Rewrites your profile summary and work experience into achievement-focused bullet points with GPT-4o and renders a downloadable PDF server-side via `@react-pdf/renderer`.
+- **Job Discovery & Match Scoring** — Searches IT jobs via the Adzuna API (defaulting to US listings, 10 results per search), scores each posting `0–100` with GPT-4o, flags strong matches (`>= 70`), and records every run in Postgres.
+- **Searchable Job Inventory** — Filter discovered jobs (`All`, `High Match`, `Low Match`), sort by match score or date (`newest` / `oldest`), search by title or company, and paginate at 20 jobs per page.
+- **On-Demand Company Research Agent** — Resolves the employer's domain from redirect links, visits the homepage and up to 3 internal pages (`about`, `blog`, `engineering`, `product`, `team`, `careers`) using Browserbase + Stagehand, and synthesizes a Zod-validated dossier covering:
+  - Company overview, tech stack, and culture
+  - Why the role likely exists
+  - Your competitive edge and gaps to address
+  - Tailored questions to ask and interview prep notes
+  - Source URLs (falls back gracefully to job/profile synthesis if browser credentials or pages are unavailable)
+- **Analytics Dashboard** — Displays an incomplete-profile banner, four live KPI cards (Total Jobs Found, Avg. Match Rate, Companies Researched, Jobs This Week), a merged recent activity feed, and three Recharts visualizations (Company Research Activity, Jobs Found Over Time over the last 7 days, and Match Score Distribution).
+- **Product Event Tracking** — Integrated PostHog client and server tracking for key actions and auth events.
 
-If you're getting started and need assistance or face any bugs, join our active Discord community with over **50k+** members. It's a place where people help each other out.
+---
 
-<a href="https://discord.com/invite/n6EdbFJ" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/618f4872-1e10-42da-8213-1d69e486d02e" /></a>
+## How It Works
 
-## <a name="tech-stack">⚙️ Tech Stack</a>
-
-- **[Next.js](https://nextjs.org/)** is a full-stack React framework that powers JobPilot's user interface, utilizing the App Router, Server Actions, and API Routes to deliver server-rendered components and high-performance client-side navigation.
-- **[TypeScript](https://www.typescriptlang.org/)** is a strongly typed programming language that builds on JavaScript, ensuring strict type safety across the entire codebase and providing a maintainable environment for complex agent orchestration.
-- **[Tailwind v4](https://tailwindcss.com/)** is a utility-first CSS framework used for rapid UI development, providing a clean, responsive, and easily customized styling infrastructure.
-- **[shadcn/ui](https://ui.shadcn.com/)** is a collection of re-usable UI components built using Radix Primitives and Tailwind CSS, serving as the design system for the app's dashboard, tables, and job inventory views.
-- **[OpenAI GPT-4o](https://openai.com/)** is a highly capable multimodal AI model that serves as the core intelligence engine, parsing job descriptions to compute match scores, tailoring resumes, and driving the form-filling automation logic.
-- **[Stagehand](https://github.com/browserbase/stagehand)** is an AI-driven browser agent built on top of Playwright that uses LLMs to interpret page elements dynamically, allowing JobPilot to execute LinkedIn Easy Apply paths and handle external ATS form-filling.
-- **[Browserbase](https://www.browserbase.com/)** is a headless cloud browser platform that manages infrastructure, session persistence, authentication states, and CAPTCHA solving so background jobs can run through realistic browser instances.
-- **[InsForge](https://insforge.com/)** is a comprehensive backend-as-a-service provider that supplies the relational PostgreSQL database to manage the job inventory, handles user authentication, and provides secure file storage for assets.
-- **[PostHog](https://posthog.com/)** is an all-in-one product analytics platform used to track user engagement, system performance metrics, and the success rates of automated application paths.
-
-
-## <a name="features">🔋 Features</a>
-
-👉 **LinkedIn Job Discovery**: Authenticated LinkedIn search utilizing a saved Browserbase context session to fetch job titles, companies, locations, and source/apply URLs automatically.
-
-👉 **Match Scoring**: Advanced evaluation where each discovered job is parsed and scored against your professional profile by an LLM, then ranked by match percentage.
-
-👉 **Job Inventory**: A central, filterable dashboard table that organizes matched jobs with quick access to source links, external apply links, application types, and real-time status.
-
-👉 **Job Details**: A dedicated, per-job review view featuring a transparent match breakdown, full descriptions, direct resume controls, and manual apply triggers.
-
-👉 **Resume Generation & Tailoring**: Dynamic engine that generates a foundational resume from your user profile, then instantly customizes it to target specific job descriptions.
-
-👉 **LinkedIn Easy Apply**: An experimental, automated application path utilizing saved LinkedIn session contexts and Stagehand DOM mode to submit applications directly.
-
-👉 **External Apply Attempt**: An experimental, hybrid-mode browser path powered by Stagehand designed to navigate complex external ATS forms and complete inputs autonomously.
-
-👉 **Session Recordings**: Complete transparency layer that links every automated application attempt to a Browserbase video recording URL for auditing and debugging.
-
-And many more, including code architecture and reusability.
-
-## <a name="quick-start">🤸 Quick Start</a>
-
-Follow these steps to set up the project locally on your machine.
-
-**Prerequisites**
-
-Make sure you have the following installed on your machine:
-
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/en)
-- [npm](https://www.npmjs.com/) (Node Package Manager)
-
-**Cloning the Repository**
-
-```bash
-git clone https://github.com/adrianhajdin/job_pilot.git
-cd job_pilot
+```text
+Sign In (Google / GitHub)
+   └──► Complete Profile (or upload PDF & extract with GPT-4o)
+           └──► Find Jobs (Adzuna API → GPT-4o match scoring → saved to InsForge)
+                   └──► Review Job Details (match score, matched & missing skills)
+                           └──► Research Company (Browserbase + Stagehand → GPT-4o dossier)
+                                   └──► Apply Directly via External Link
 ```
 
-**Installation**
+---
 
-Install the project dependencies using npm:
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Framework | [Next.js 16](https://nextjs.org/) (App Router, Server Actions, Route Handlers) |
+| UI & Styling | [React 19](https://react.dev/), [Tailwind CSS v4](https://tailwindcss.com/), [Lucide React](https://lucide.dev/), [Recharts](https://recharts.org/) |
+| Language & Validation | [TypeScript 5](https://www.typescriptlang.org/), [Zod 4](https://zod.dev/) |
+| Backend & Database | [InsForge](https://insforge.dev/) (PostgreSQL with RLS, OAuth, private Storage) |
+| AI | [OpenAI GPT-4o](https://platform.openai.com/) (job scoring, resume parsing & rewriting, dossier synthesis) |
+| Job Data | [Adzuna API](https://developer.adzuna.com/) |
+| Browser Agent | [Browserbase](https://www.browserbase.com/) + [Stagehand](https://github.com/browserbase/stagehand) + `playwright-core` |
+| PDFs | [`pdf-parse`](https://www.npmjs.com/package/pdf-parse) (extraction), [`@react-pdf/renderer`](https://react-pdf.org/) (generation) |
+| Analytics | [PostHog](https://posthog.com/) (`posthog-js`, `posthog-node`) |
+
+---
+
+## Project Structure
+
+```text
+job_pilot/
+├── actions/
+│   └── profile.ts              # Server actions: saveProfile, uploadResume, extractProfile
+├── agent/
+│   └── research.ts             # Browserbase + Stagehand + GPT-4o company research agent
+├── app/
+│   ├── (auth)/
+│   │   ├── login/page.tsx      # Google & GitHub OAuth sign-in page
+│   │   └── callback/route.ts   # OAuth callback handler
+│   ├── api/
+│   │   ├── agent/find/         # Adzuna search + GPT-4o batch scoring
+│   │   ├── agent/research/     # On-demand company research endpoint
+│   │   ├── auth/               # Logout & session refresh routes
+│   │   ├── jobs/               # Paginated, filterable job inventory API
+│   │   └── resume/             # PDF generation & authenticated download routes
+│   ├── dashboard/page.tsx      # Stats, recent activity feed, Recharts visualizations
+│   ├── find-jobs/
+│   │   ├── page.tsx            # Job search & inventory table
+│   │   └── [id]/page.tsx       # Job details, match breakdown, company research dossier
+│   ├── profile/page.tsx        # Profile editor & resume management
+│   └── page.tsx                # Public landing page
+├── components/                 # UI components grouped by feature
+├── lib/                        # Adzuna, Auth, Browserbase, InsForge, PostHog, and utils
+├── migrations/                 # SQL migrations & Row-Level Security policies
+├── types/index.ts              # Shared TypeScript interfaces
+└── proxy.ts                    # Session refresh & route protection
+```
+
+---
+
+## Database Schema
+
+All tables live in PostgreSQL (InsForge) with Row-Level Security scoped to `auth.uid()`:
+
+| Table / Bucket | Purpose |
+| --- | --- |
+| `public.profiles` | Candidate profile, preferences, resume storage path, completion flag (auto-created on signup via trigger) |
+| `public.agent_runs` | Job discovery run records, search parameters, status, and result counts |
+| `public.jobs` | Saved job listings, match scores, skill diffs, and `company_research` JSONB dossiers |
+| `public.agent_logs` | Step-by-step logs emitted by the company research agent |
+| `storage` (`resumes`) | Private PDF bucket scoped per user (`{user_id}/resume.pdf`) |
+
+---
+
+## API Routes
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `POST` | `/api/agent/find` | Queries Adzuna for IT roles, scores them via GPT-4o, and saves results |
+| `POST` | `/api/agent/research` | Runs the company research agent for a saved job and stores the dossier |
+| `GET` | `/api/jobs` | Returns paginated jobs (`search`, `matchFilter`, `sortOption`, `page`) |
+| `POST` | `/api/resume/generate` | Generates a polished resume PDF from profile data and uploads it to storage |
+| `GET` | `/api/resume/download` | Streams the authenticated user's stored resume PDF |
+| `GET` | `/api/auth/logout` | Signs the user out and clears session |
+| `POST` | `/api/auth/refresh` | Refreshes the InsForge auth session |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v20+ recommended)
+- `npm`
+- Accounts / API keys for [InsForge](https://insforge.dev/), [OpenAI](https://platform.openai.com/), [Adzuna](https://developer.adzuna.com/), [Browserbase](https://www.browserbase.com/), and optionally [PostHog](https://posthog.com/)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/haseebjaved4212/Job-Pilot.git
+cd Job-Pilot
+```
+
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-**Set Up Environment Variables**
+### 3. Configure Environment Variables
 
-Create a new file named `.env` in the root of your project and add the following content:
+Copy `.env.example` to `.env.local` and fill in your credentials:
 
 ```env
-NEXT_PUBLIC_INSFORGE_URL=https://9zb7h4wq.us-east.insforge.app
+NEXT_PUBLIC_INSFORGE_URL=https://your-project.region.insforge.app
 NEXT_PUBLIC_INSFORGE_ANON_KEY=
 
 NEXT_PUBLIC_POSTHOG_KEY=
@@ -132,48 +187,49 @@ ADZUNA_APP_ID=
 ADZUNA_APP_KEY=
 ```
 
-Replace the placeholder values with your real credentials. You can get these by signing up at: [**InsForge**](https://insforge.dev/), [**Browserbase**](https://www.browserbase.com/), [**OpenAI**](https://platform.openai.com/), [**PostHog**](https://posthog.com/), [**Adzuna**](https://www.adzuna.com/)
-**Running the Project**
+> **Note:** If Browserbase credentials are omitted, company research gracefully falls back to generating a dossier solely from the saved job description and your profile.
+
+### 4. Apply Database Migrations
+
+Run the SQL files in [`migrations/`](migrations/) in chronological order against your InsForge Postgres database, and make sure a private storage bucket named `resumes` exists.
+
+### 5. Run Locally
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the project.
+Visit [http://localhost:3000](http://localhost:3000).
 
-**How It Works**
+### Useful Scripts
 
-1. **Set up your profile** — fill in your experience, skills, target role, salary expectations, and upload a base resume PDF
-2. **Connect LinkedIn** — save a LinkedIn browser session via Browserbase so job discovery can run authenticated
-3. **Find Jobs** — the agent searches LinkedIn for roles matching your target, scores each one, and saves strong matches to your job inventory
-4. **Review matches** — browse the `/jobs` list, click into any role for the full description, match breakdown, and apply links
-5. **Tailor and apply** — generate a tailored resume for a specific role, then use the apply links directly or trigger the experimental Browserbase apply attempt
+```bash
+npm run dev     # Start the development server
+npm run build   # Create a production build
+npm run start   # Run the production server
+npm run lint    # Lint the codebase with ESLint
+```
 
-**Browserbase Integration**
+---
 
-See BROWSERBASE_REPORT.md for a detailed report on how Browserbase and Stagehand are used in this project, including the full history of the apply automation experiments and the current project state.
+## Analytics Events
 
-**Deploy on Vercel**
+Key events tracked with PostHog (see [`.posthog-events.json`](.posthog-events.json) for full metadata):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Server-side:** `job_search_started`, `job_found`, `profile_completed`, `company_researched`, `user_signed_in`, `user_sign_in_failed`, `user_signed_out`
+- **Client-side:** `get_started_clicked`, `find_first_match_clicked`, `cta_get_started_clicked`, `cta_find_first_match_clicked`, `sign_in_provider_clicked`
 
-Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
 
-## <a name="links">🔗 Assets</a>
+## Scope & Current Limitations
 
-Assets and snippets used in the project can be found in the **[video kit](https://jsm.dev/jobpilot-kit)**.
+- **No auto-apply or LinkedIn scraping:** JobPilot helps you discover, evaluate, and research roles, then links directly to the external application page.
+- **Single active resume:** One uploaded or AI-generated PDF resume is stored per user at a time.
+- **Adzuna region & category:** Searches default to US IT jobs (`category=it-jobs`, 10 results per query).
+- **Dashboard charts:** Charts currently aggregate directly from your saved Postgres `jobs` records while PostHog captures event analytics.
 
-<a href="https://jsm.dev/jobpilot-kit" target="_blank">
-  <img src="public/readme/readme-videokit.webp" alt="Video Kit Banner">
-</a>
+---
 
-## <a name="more">🚀 More</a>
+## Author
 
-**Advance your skills with our Pro Course**
-
-Enjoyed creating this project? Dive deeper into our PRO courses for a richer learning adventure. They're packed with
-detailed explanations, cool features, and exercises to boost your skills. Give it a go!
-
-<a href="https://jsm.dev/jobpilot-jsm" target="_blank">
-  <img src="public/readme/readme-jsmpro.webp" alt="Project Banner">
-</a>
+**Haseeb Javed** — [@haseebjaved4212](https://github.com/haseebjaved4212)
