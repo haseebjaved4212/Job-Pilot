@@ -1,6 +1,7 @@
 # Progress Tracker
 
-Update this file after every completed feature. Any AI agent reading this should immediately know what is done, what is in progress, and what is next.
+Update this file after every completed feature.
+ Any AI agent reading this should immediately know what is done, what is in progress, and what is next.
 
 ---
 
