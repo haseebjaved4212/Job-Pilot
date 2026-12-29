@@ -420,11 +420,11 @@ Rules the AI agent must never violate:
 - API routes contain no UI logic. Components contain no DB logic.
 - Agent code in `/agent` never imports from `/components` or `/actions`.
 - Server Actions never call agent functions. Agent functions are only called from API routes.
-- All InsForge server-side writes use `createInsforgeServer()` — never the browser client.
-- No hardcoded hex values or raw Tailwind color classes in components — use CSS variables from ui-tokens.md.
+- All InsForge server-side writes use `createInsforgeSer--er()` — never the browser client.
+- No hardcoded hex values or raw Tailwind color classes in com--onents — use CSS variables from ui-tokens.md.
 - Every Stagehand action is wrapped in try/catch. Failures are logged to agent_logs, never thrown to crash the run.
 - Company research always returns a dossier — even if browser research fails, GPT-4o synthesizes from company name and job description alone. Never return empty.
 - Browserbase sessions are always closed with stagehand.close() when done — never leave sessions open.
-- Always scope InsForge queries to the current user_id — never query without a user filter.
+- Always scope InsForge queries to the current user_id -- never query without a user filter.
 - Adzuna API always includes category=it-jobs — never search without this filter.
 - jobs.source is always 'search' or 'url' — never any other value.
