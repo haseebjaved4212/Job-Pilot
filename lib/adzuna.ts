@@ -1,3 +1,10 @@
+/**
+ * HTTP client for querying live IT job listings from the Adzuna API.
+ *
+ * @module lib/adzuna
+ */
+
+/** Raw job listing shape returned by the Adzuna search endpoint. */
 export type AdzunaJob = {
   id: string;
   title: string;
@@ -13,6 +20,16 @@ export type AdzunaJob = {
   category: { tag: string; label: string };
 };
 
+/**
+ * Searches Adzuna's `it-jobs` category (up to 10 results, page 1) for a role
+ * and optional location.
+ *
+ * @param jobTitle - Role or keyword query passed as `what`.
+ * @param location - Optional city/state/region passed as `where`.
+ * @param country - Two-letter Adzuna country code (defaults to `"us"`).
+ * @returns Matching Adzuna job listings, or an empty array if `results` is absent.
+ * @throws {Error} When the Adzuna API responds with a non-OK status code.
+ */
 export async function searchJobs(
   jobTitle: string,
   location: string,

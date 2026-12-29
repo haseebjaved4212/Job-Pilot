@@ -1,5 +1,12 @@
+/**
+ * Profile completeness calculation helpers.
+ *
+ * @module lib/profile-utils
+ */
+
 import type { MissingField } from "@/types";
 
+/** Subset of profile fields inspected by {@link calculateCompletion}. */
 type CompletionInput = {
   full_name: string | null;
   phone: string | null;
@@ -12,12 +19,20 @@ type CompletionInput = {
   education: { degree: string | null } | null;
 };
 
+/** Summary of required profile field completeness. */
 type CompletionResult = {
   isComplete: boolean;
   completionPercent: number;
   missingFields: MissingField[];
 };
 
+/**
+ * Evaluates the 9 required profile fields and returns completion status,
+ * rounded percentage (`0–100`), and the labels of any missing fields.
+ *
+ * @param data - Candidate profile fields to evaluate.
+ * @returns Completion flag, percentage, and ordered list of missing field labels.
+ */
 export function calculateCompletion(data: CompletionInput): CompletionResult {
   const checks: Array<{ field: MissingField; filled: boolean }> = [
     { field: "FULL NAME", filled: !!data.full_name?.trim() },

@@ -1,5 +1,12 @@
+/**
+ * Server-side PostHog event tracking utilities.
+ *
+ * @module lib/posthog-server
+ */
+
 import { PostHog } from "posthog-node";
 
+/** Discriminated union of server-side analytics events and their required properties. */
 type PostHogEventInput =
   | {
       event: "job_search_started";
@@ -60,6 +67,10 @@ type PostHogEventInput =
       };
     };
 
+/**
+ * Instantiates a short-lived `posthog-node` client configured to flush each
+ * event immediately (`flushAt: 1`), or returns `null` if no key is set.
+ */
 export function createPostHogServer(): PostHog | null {
   const key =
     process.env.NEXT_PUBLIC_POSTHOG_KEY ??
@@ -77,6 +88,14 @@ export function createPostHogServer(): PostHog | null {
   });
 }
 
+/**
+ * Captures a single server-side PostHog event and shuts down the client in
+ * `finally` so serverless invocations flush before exiting.
+ *
+ * No-op when PostHog credentials are unset; errors are logged and swallowed.
+ *
+ * @param input - Event name and typed property payload (must include `userId`).
+ */
 export async function trackPostHogEvent(
   input: PostHogEventInput,
 ): Promise<void> {
