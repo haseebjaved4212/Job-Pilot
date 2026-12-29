@@ -1,3 +1,13 @@
+/**
+ * AI resume PDF generation endpoint (`POST /api/resume/generate`).
+ *
+ * Rewrites the user's profile summary and work experience using OpenAI `gpt-4o`,
+ * renders an A4 PDF buffer via {@link ResumePDF}, replaces the stored file in
+ * the private `resumes` bucket, and updates `profiles.resume_pdf_url`.
+ *
+ * @module app/api/resume/generate/route
+ */
+
 import React from "react";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
@@ -9,6 +19,13 @@ import { createInsforgeServer } from "@/lib/insforge-server";
 import type { Profile } from "@/types";
 import { ResumePDF, type GeneratedContent } from "./ResumePDF";
 
+/**
+ * Instantiates {@link ResumePDF} typed as a `@react-pdf/renderer` document element
+ * for `renderToBuffer`.
+ *
+ * @param profile - Candidate profile record.
+ * @param generated - AI-generated summary and work experience bullets.
+ */
 function createResumeDocument(
   profile: Profile,
   generated: GeneratedContent,
@@ -20,6 +37,16 @@ function createResumeDocument(
   ) as unknown as React.ReactElement<DocumentProps>;
 }
 
+/**
+ * Generates and stores a polished PDF resume for the authenticated user (`POST /api/resume/generate`).
+ *
+ * Removes any previous `{user.id}/resume.pdf` before uploading (the InsForge
+ * Storage SDK lacks an upsert option), saves the private storage path in
+ * `profiles.resume_pdf_url`, and revalidates `/profile`.
+ *
+ * @param _req - Incoming POST request (body is unused; data is read from the DB).
+ * @returns JSON response `{ success: true }` on success, or an error status.
+ */
 export async function POST(_req: NextRequest): Promise<NextResponse> {
   try {
     const user = await getCurrentUser();

@@ -1,3 +1,9 @@
+/**
+ * Protected profile and resume management page (`/profile`).
+ *
+ * @module app/profile/page
+ */
+
 export const dynamic = "force-dynamic";
 
 import { PostHogIdentify } from "@/components/analytics/PostHogIdentify";
@@ -9,6 +15,10 @@ import { createInsforgeServer } from "@/lib/insforge-server";
 import { calculateCompletion } from "@/lib/profile-utils";
 import type { Profile } from "@/types";
 
+/**
+ * Fetches the authenticated user's profile row, calculates completion status,
+ * and renders the attention banner alongside {@link ProfilePageClient}.
+ */
 export default async function ProfilePage() {
   const user = await requireUser();
   const insforge = await createInsforgeServer();

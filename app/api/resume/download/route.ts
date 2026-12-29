@@ -1,8 +1,27 @@
+/**
+ * Authenticated resume PDF download route (`GET /api/resume/download`).
+ *
+ * Proxies files from the private InsForge `resumes` storage bucket so storage
+ * objects never require public URLs.
+ *
+ * @module app/api/resume/download/route
+ */
+
 import { NextRequest, NextResponse } from "next/server";
 
 import { createInsforgeServer } from "@/lib/insforge-server";
 import { getCurrentUser } from "@/lib/auth";
 
+/**
+ * Streams the authenticated user's stored resume PDF inline (`GET /api/resume/download`).
+ *
+ * Reads the storage path from `profiles.resume_pdf_url`, downloads the blob
+ * from the private `resumes` bucket, and returns it with `application/pdf`
+ * headers.
+ *
+ * @param request - Incoming GET request.
+ * @returns Inline PDF response, or a `401`/`404`/`500` JSON error.
+ */
 export async function GET(request: NextRequest): Promise<NextResponse> {
   try {
     const user = await getCurrentUser();

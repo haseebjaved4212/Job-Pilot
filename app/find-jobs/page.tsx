@@ -1,3 +1,11 @@
+/**
+ * Protected job discovery and saved-jobs inventory page (`/find-jobs`).
+ *
+ * Always renders dynamically so newly discovered jobs and scores appear immediately.
+ *
+ * @module app/find-jobs/page
+ */
+
 export const dynamic = "force-dynamic";
 
 import { PostHogIdentify } from "@/components/analytics/PostHogIdentify";
@@ -7,6 +15,10 @@ import { requireUser } from "@/lib/auth";
 import { createInsforgeServer } from "@/lib/insforge-server";
 import type { Job } from "@/types";
 
+/**
+ * Loads the first page (top 20 rows ordered by `match_score` descending) from
+ * `public.jobs` and hydrates {@link FindJobsClient}.
+ */
 export default async function FindJobsPage() {
   const user = await requireUser();
   const insforge = await createInsforgeServer();

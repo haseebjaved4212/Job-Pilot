@@ -1,3 +1,13 @@
+/**
+ * Protected overview dashboard page (`/dashboard`).
+ *
+ * Fetches profile completion, saved job metrics, completed search runs, and
+ * researched companies in parallel to drive the KPI cards, recent activity
+ * feed, and weekly Recharts visualizations.
+ *
+ * @module app/dashboard/page
+ */
+
 import { PostHogIdentify } from "@/components/analytics/PostHogIdentify";
 import { StatsBar } from "@/components/dashboard/StatsBar";
 import { RecentActivity } from "@/components/dashboard/RecentActivity";
@@ -37,6 +47,10 @@ const DAYS_ORDER = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
 const DAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
 const MATCH_BUCKETS = ["50-60%", "60-70%", "70-80%", "80-90%", "90-100%"] as const;
 
+/**
+ * Renders the authenticated user's dashboard with stats, activity feed,
+ * and database-derived charts (plus a completion banner when profile < 100%).
+ */
 export default async function DashboardPage() {
   const user = await requireUser();
   const insforge = await createInsforgeServer();

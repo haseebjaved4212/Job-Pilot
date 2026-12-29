@@ -1,8 +1,15 @@
+/**
+ * `@react-pdf/renderer` document layout for AI-generated resume PDFs.
+ *
+ * @module app/api/resume/generate/ResumePDF
+ */
+
 import React from "react";
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
 
 import type { Profile } from "@/types";
 
+/** AI-rewritten summary and work experience bullets rendered inside {@link ResumePDF}. */
 export type GeneratedContent = {
   summary: string;
   work_experience: Array<{
@@ -15,6 +22,7 @@ export type GeneratedContent = {
   }>;
 };
 
+/** Props accepted by {@link ResumePDF}. */
 type Props = {
   profile: Profile;
   generated: GeneratedContent;
@@ -96,6 +104,13 @@ const styles = StyleSheet.create({
   },
 });
 
+/**
+ * Renders an A4 resume PDF combining static profile metadata (contact info,
+ * links, skills, education) with GPT-4o generated summary and experience bullets.
+ *
+ * @param props.profile - User's saved profile record.
+ * @param props.generated - Polished summary and rewritten work experience entries.
+ */
 export function ResumePDF({ profile, generated }: Props) {
   const contactParts = [profile.email, profile.phone].filter(Boolean);
   const linkParts = [profile.linkedin_url, profile.portfolio_url].filter(Boolean);

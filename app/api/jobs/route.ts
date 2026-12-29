@@ -1,3 +1,12 @@
+/**
+ * Saved job inventory query endpoint (`GET /api/jobs`).
+ *
+ * Provides server-side keyword search, match-threshold filtering, sorting, and
+ * pagination for the authenticated user's saved rows in `public.jobs`.
+ *
+ * @module app/api/jobs/route
+ */
+
 import { NextRequest, NextResponse } from "next/server";
 
 import { requireUser } from "@/lib/auth";
@@ -5,8 +14,21 @@ import { createInsforgeServer } from "@/lib/insforge-server";
 import { MATCH_THRESHOLD } from "@/lib/utils";
 import type { Job } from "@/types";
 
+/** Number of job records returned per page. */
 const PAGE_SIZE = 20;
 
+/**
+ * Returns a paginated, filtered, and sorted list of saved jobs (`GET /api/jobs`).
+ *
+ * Query parameters:
+ * - `search` — Case-insensitive substring match against `title` or `company`.
+ * - `matchFilter` — `"all"` (default), `"high"` (`>= MATCH_THRESHOLD`), or `"low"` (`< MATCH_THRESHOLD`).
+ * - `sortOption` — `"score"` (default, descending), `"newest"`, or `"oldest"`.
+ * - `page` — 1-based page number (defaults to `1`).
+ *
+ * @param req - Incoming request with optional filter/sort/page query parameters.
+ * @returns JSON response containing `{ jobs, totalCount, page, pageSize }`.
+ */
 export async function GET(req: NextRequest) {
   try {
     const user = await requireUser();

@@ -1,3 +1,13 @@
+/**
+ * Job discovery and AI match-scoring endpoint (`POST /api/agent/find`).
+ *
+ * Queries Adzuna for IT roles, batch-scores them against the user's profile
+ * with OpenAI `gpt-4o`, records the run in `agent_runs`, persists jobs in
+ * `jobs`, and tracks PostHog discovery events.
+ *
+ * @module app/api/agent/find/route
+ */
+
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
 
@@ -9,11 +19,13 @@ import { MATCH_THRESHOLD } from "@/lib/utils";
 import type { Job } from "@/types";
 import type { AdzunaJob } from "@/lib/adzuna";
 
+/** Expected JSON payload for `POST /api/agent/find`. */
 type RequestBody = {
   jobTitle: string;
   location: string;
 };
 
+/** Match scoring output returned for a single Adzuna job. */
 type ScoredResult = {
   jobId: string;
   matchScore: number;
@@ -22,6 +34,7 @@ type ScoredResult = {
   missingSkills: string[];
 };
 
+/** Subset of profile fields sent to GPT-4o for job match scoring. */
 type ProfileScoreContext = {
   skills: string[] | null;
   industries: string[] | null;
@@ -29,6 +42,16 @@ type ProfileScoreContext = {
   job_titles_seeking: string[] | null;
 };
 
+/**
+ * Scores a batch of Adzuna job listings against the candidate profile using `gpt-4o`.
+ *
+ * Matches model results back to inputs by `jobId` (falling back to array index).
+ * Returns zero-score placeholder entries if the model returns empty or unparseable JSON.
+ *
+ * @param jobs - Adzuna job results to evaluate.
+ * @param profile - Candidate skills, industries, level, and target roles.
+ * @returns One {@link ScoredResult} aligned with each input job.
+ */
 async function scoreJobsBatch(
   jobs: AdzunaJob[],
   profile: ProfileScoreContext,
@@ -126,6 +149,17 @@ ${jobList}`,
   }
 }
 
+/**
+ * Executes a job discovery run (`POST /api/agent/find`).
+ *
+ * Validates auth and `jobTitle`, creates a `"running"` row in `agent_runs`,
+ * queries Adzuna, batch-scores matches with GPT-4o, inserts saved records into
+ * `jobs`, emits `job_search_started` and `job_found` PostHog events, and marks
+ * the run `"completed"` (or `"failed"` if an unexpected error occurs).
+ *
+ * @param req - Incoming JSON request containing `{ jobTitle, location }`.
+ * @returns JSON response with saved jobs and a summary message, or an error status.
+ */
 export async function POST(req: NextRequest): Promise<NextResponse> {
   const user = await getCurrentUser();
   if (!user) {

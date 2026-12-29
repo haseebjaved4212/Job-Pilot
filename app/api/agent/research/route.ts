@@ -1,3 +1,12 @@
+/**
+ * On-demand company research endpoint (`POST /api/agent/research`).
+ *
+ * Wraps {@link researchCompany}, caches results in `jobs.company_research`,
+ * writes progress logs to `agent_logs`, and emits PostHog analytics.
+ *
+ * @module app/api/agent/research/route
+ */
+
 import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -7,10 +16,12 @@ import { createInsforgeServer } from "@/lib/insforge-server";
 import { trackPostHogEvent } from "@/lib/posthog-server";
 import type { AgentLog, CompanyResearchDossier, Job, Profile } from "@/types";
 
+/** Incoming JSON payload; `jobId` is validated as a UUID string at runtime. */
 type RequestBody = {
   jobId?: unknown;
 };
 
+/** Subset of `jobs` columns required to run research or return cached dossiers. */
 type ResearchJobRow = Pick<
   Job,
   | "id"
@@ -25,6 +36,7 @@ type ResearchJobRow = Pick<
   | "company_research"
 >;
 
+/** Subset of `profiles` columns passed to {@link researchCompany}. */
 type ResearchProfileRow = Pick<
   Profile,
   | "id"
@@ -35,12 +47,28 @@ type ResearchProfileRow = Pick<
   | "work_experience"
 >;
 
+/**
+ * Checks whether a string conforms to UUID v1–v5 format.
+ *
+ * @param value - Candidate identifier string.
+ */
 function isUuid(value: string): boolean {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
     value,
   );
 }
 
+/**
+ * Generates and stores a company research dossier for a saved job (`POST /api/agent/research`).
+ *
+ * Returns the cached `company_research` dossier immediately when already present.
+ * Otherwise runs {@link researchCompany}, persists the result, logs steps to
+ * `agent_logs`, tracks `company_researched` in PostHog, and revalidates
+ * `/find-jobs/[id]`.
+ *
+ * @param req - Incoming JSON request containing `{ jobId }`.
+ * @returns JSON response with `{ dossier }` on success, or an error status.
+ */
 export async function POST(req: NextRequest): Promise<NextResponse> {
   try {
     const user = await getCurrentUser();

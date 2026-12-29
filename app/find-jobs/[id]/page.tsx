@@ -1,3 +1,9 @@
+/**
+ * Protected job details and company research page (`/find-jobs/[id]`).
+ *
+ * @module app/find-jobs/[id]/page
+ */
+
 export const dynamic = "force-dynamic";
 
 import { notFound } from "next/navigation";
@@ -17,6 +23,13 @@ type Props = {
   params: Promise<{ id: string }>;
 };
 
+/**
+ * Loads a single job scoped to the authenticated user and renders its metadata,
+ * match score breakdown, full description, external apply link, and on-demand
+ * company research dossier. Calls `notFound()` when missing or inaccessible.
+ *
+ * @param props.params - Dynamic route params containing the job UUID `id`.
+ */
 export default async function JobDetailsPage({ params }: Props) {
   const user = await requireUser();
   const { id } = await params;
