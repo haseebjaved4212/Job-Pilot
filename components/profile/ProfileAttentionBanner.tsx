@@ -1,3 +1,9 @@
+/**
+ * Profile completion warning banner with SVG progress ring.
+ *
+ * @module components/profile/ProfileAttentionBanner
+ */
+
 import type { MissingField } from "@/types";
 
 type Props = {
@@ -5,6 +11,10 @@ type Props = {
   missingFields: MissingField[];
 };
 
+/**
+ * Highlights missing required profile fields and shows completion progress.
+ * Returns `null` once `completionPercent` reaches `100`.
+ */
 export function ProfileAttentionBanner({
   completionPercent,
   missingFields,

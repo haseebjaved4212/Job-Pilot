@@ -1,3 +1,9 @@
+/**
+ * Shared site footer rendered on public marketing and auth pages.
+ *
+ * @module components/layout/Footer
+ */
+
 import Link from "next/link";
 
 import { Logo } from "@/components/layout/Logo";
@@ -8,6 +14,7 @@ const footerLinks = [
   { href: "#", label: "Terms & Condition" },
 ];
 
+/** Renders the JobPilot logo and footer navigation links. */
 export function Footer() {
   return (
     <footer className="border-x border-b border-border bg-surface">

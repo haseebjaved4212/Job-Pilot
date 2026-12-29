@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * Top navigation bar shared across public and authenticated routes.
+ *
+ * @module components/layout/Navbar
+ */
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogOut, UserCircle } from "lucide-react";
@@ -17,6 +23,12 @@ type Props = {
   isAuthenticated?: boolean;
 };
 
+/**
+ * Renders the brand logo, primary route links with active-state highlighting,
+ * and either a sign-out control (authenticated) or "Start for free" CTA (guest).
+ *
+ * @param props.isAuthenticated - Controls whether authenticated actions are displayed.
+ */
 export function Navbar({ isAuthenticated = false }: Props) {
   const pathname = usePathname();
 

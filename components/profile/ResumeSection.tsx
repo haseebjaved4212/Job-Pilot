@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * Resume PDF upload, AI extraction, and PDF generation controls for `/profile`.
+ *
+ * @module components/profile/ResumeSection
+ */
+
 import { useRef, useState, useTransition } from "react";
 
 import { extractProfile, uploadResume } from "@/actions/profile";
@@ -10,6 +16,13 @@ type Props = {
   onExtracted?: (data: ExtractedProfile) => void;
 };
 
+/**
+ * Provides drag-and-drop PDF upload (`uploadResume`), GPT-4o profile extraction
+ * (`extractProfile`), and server-side PDF resume generation (`POST /api/resume/generate`).
+ *
+ * @param props.existingResumeUrl - Stored private path indicating a resume is on file.
+ * @param props.onExtracted - Callback invoked with extracted profile fields to populate the form.
+ */
 export function ResumeSection({ existingResumeUrl, onExtracted }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState<string | null>(null);

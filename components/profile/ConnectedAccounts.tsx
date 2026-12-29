@@ -1,5 +1,13 @@
 "use client";
 
+/**
+ * Legacy LinkedIn account connection panel.
+ *
+ * @remarks Currently unused — its target endpoints (`/api/linkedin/connect`
+ * and `/api/linkedin/save-context`) are not present in this repository.
+ * @module components/profile/ConnectedAccounts
+ */
+
 import { useState } from "react";
 
 interface ConnectedAccountsProps {
@@ -7,6 +15,12 @@ interface ConnectedAccountsProps {
   linkedinContextId: string | null;
 }
 
+/**
+ * Displays LinkedIn browser-session connection controls and status.
+ *
+ * @param props.linkedinConnected - Initial connection status flag.
+ * @param props.linkedinContextId - Existing Browserbase context ID, if any.
+ */
 export function ConnectedAccounts({
   linkedinConnected,
   linkedinContextId: _linkedinContextId,

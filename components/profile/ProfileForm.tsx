@@ -1,5 +1,14 @@
 "use client";
 
+/**
+ * Multi-section profile editor wired to the {@link saveProfile} Server Action.
+ *
+ * Exposes an imperative {@link ProfileFormHandle} so extracted resume fields
+ * from {@link ResumeSection} can populate form state without lifting all fields.
+ *
+ * @module components/profile/ProfileForm
+ */
+
 import { useImperativeHandle, useRef, useState, useTransition } from "react";
 
 import { saveProfile } from "@/actions/profile";
@@ -15,6 +24,7 @@ type WorkExperienceEntry = {
   responsibilities: string;
 };
 
+/** Imperative handle exposed via `formRef` to apply AI-extracted resume data. */
 export type ProfileFormHandle = {
   applyExtracted: (data: ExtractedProfile) => void;
 };
@@ -111,6 +121,7 @@ function FormSelect({
   );
 }
 
+/** Controlled multi-tag input supporting Enter-key or button addition. */
 function TagInput({
   tags,
   onAdd,
@@ -188,6 +199,7 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Paired month and year `<select>` control serialized as `"<Month> <Year>"`. */
 function MonthYearSelect({
   value,
   onChange,
@@ -238,12 +250,18 @@ function MonthYearSelect({
   );
 }
 
+/**
+ * Renders the editable candidate profile form covering personal details,
+ * professional background, dynamic work history, education, and preferences.
+ *
+ * @param props.profile - Existing profile row from the database, or `null`.
+ * @param props.formRef - Optional ref exposing {@link ProfileFormHandle}.
+ */
 export function ProfileForm({ profile, formRef }: Props) {
   const [isPending, startTransition] = useTransition();
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
-  // Personal Info
   const [fullName, setFullName] = useState(profile?.full_name ?? "");
   const [email] = useState(profile?.email ?? "");
   const [phone, setPhone] = useState(profile?.phone ?? "");
@@ -252,7 +270,6 @@ export function ProfileForm({ profile, formRef }: Props) {
   const [portfolioUrl, setPortfolioUrl] = useState(profile?.portfolio_url ?? "");
   const [workAuth, setWorkAuth] = useState(profile?.work_authorization ?? "");
 
-  // Professional Info
   const [currentTitle, setCurrentTitle] = useState(profile?.current_title ?? "");
   const [experienceLevel, setExperienceLevel] = useState(profile?.experience_level ?? "");
   const [yearsExperience, setYearsExperience] = useState(
@@ -261,7 +278,6 @@ export function ProfileForm({ profile, formRef }: Props) {
   const [skills, setSkills] = useState<string[]>(profile?.skills ?? []);
   const [industries, setIndustries] = useState<string[]>(profile?.industries ?? []);
 
-  // Work Experience
   const [workEntries, setWorkEntries] = useState<WorkExperienceEntry[]>(
     profile?.work_experience?.map((w) => ({
       company: w.company,
@@ -273,13 +289,11 @@ export function ProfileForm({ profile, formRef }: Props) {
     })) ?? [defaultWorkEntry()],
   );
 
-  // Education
   const [degree, setDegree] = useState(profile?.education?.degree ?? "");
   const [fieldOfStudy, setFieldOfStudy] = useState(profile?.education?.field ?? "");
   const [institution, setInstitution] = useState(profile?.education?.institution ?? "");
   const [graduationYear, setGraduationYear] = useState(profile?.education?.graduation_year ?? "");
 
-  // Job Preferences
   const [jobTitlesSeeking, setJobTitlesSeeking] = useState<string[]>(
     profile?.job_titles_seeking ?? [],
   );
@@ -395,7 +409,6 @@ export function ProfileForm({ profile, formRef }: Props) {
         </div>
 
         <div className="space-y-8 p-6">
-          {/* Personal Info */}
           <div>
             <SectionHeading>Personal Info</SectionHeading>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -459,7 +472,6 @@ export function ProfileForm({ profile, formRef }: Props) {
 
           <div className="border-t border-border" />
 
-          {/* Professional Info */}
           <div>
             <SectionHeading>Professional Info</SectionHeading>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -514,7 +526,6 @@ export function ProfileForm({ profile, formRef }: Props) {
 
           <div className="border-t border-border" />
 
-          {/* Work Experience */}
           <div>
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-sm font-semibold text-text-primary">
@@ -611,7 +622,6 @@ export function ProfileForm({ profile, formRef }: Props) {
 
           <div className="border-t border-border" />
 
-          {/* Education */}
           <div>
             <SectionHeading>Education</SectionHeading>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -653,7 +663,6 @@ export function ProfileForm({ profile, formRef }: Props) {
 
           <div className="border-t border-border" />
 
-          {/* Job Preferences */}
           <div>
             <SectionHeading>Job Preferences</SectionHeading>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
