@@ -40,3 +40,5 @@
     "file": "app/api/auth/logout/route.ts"
   }
 ]
+
+// Note: 

@@ -71,6 +71,8 @@ The following is a step-by-step guide to installing and using the InsForge TypeS
 
 Use the `download-template` MCP tool to create a new project with your backend URL and anon key pre-configured.
 
+
+
 ### Step 2: Install SDK
 
 ```bash
