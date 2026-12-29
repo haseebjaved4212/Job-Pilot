@@ -1,9 +1,25 @@
+/**
+ * Next.js 16 request proxy for session refresh and route protection.
+ *
+ * Runs before matched protected routes (`/dashboard`, `/profile`, `/find-jobs`),
+ * refreshes the InsForge SSR session via cookies, and redirects unauthenticated
+ * visitors to `/login?next=<pathname>`.
+ *
+ * @module proxy
+ */
+
 import { NextRequest, NextResponse } from "next/server";
 import type { ResponseCookies } from "next/dist/server/web/spec-extension/cookies";
 import type { RequestCookies } from "next/dist/server/web/spec-extension/cookies";
 import { updateSession } from "@insforge/sdk/ssr";
 import type { CookieOptions, CookieStore } from "@insforge/sdk/ssr";
 
+/**
+ * Adapts Next.js `RequestCookies` or `ResponseCookies` to the `CookieStore`
+ * interface expected by `@insforge/sdk/ssr`'s `updateSession`.
+ *
+ * @param cookies - Next.js request or response cookie container.
+ */
 function createCookieStoreAdapter(
   cookies: RequestCookies | ResponseCookies,
 ): CookieStore {
@@ -47,6 +63,12 @@ function createCookieStoreAdapter(
   };
 }
 
+/**
+ * Refreshes the user's InsForge session and guards protected app routes.
+ *
+ * @param request - Incoming Next.js request for a matched route.
+ * @returns Continued response with refreshed auth cookies, or redirect to `/login`.
+ */
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   const response = NextResponse.next({ request });
   const session = await updateSession({
@@ -63,9 +85,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   return response;
 }
 
+/** Route patterns protected by {@link proxy}. */
 export const config = {
   matcher: ["/dashboard/:path*", "/profile/:path*", "/find-jobs/:path*"],
 };
-
-
-// Note : This file Contains code that 
