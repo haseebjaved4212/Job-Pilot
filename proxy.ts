@@ -66,3 +66,6 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 export const config = {
   matcher: ["/dashboard/:path*", "/profile/:path*", "/find-jobs/:path*"],
 };
+
+
+// Note : This file Contains code that 

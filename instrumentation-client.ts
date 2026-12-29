@@ -5,3 +5,6 @@ try {
 } catch (error) {
   console.error("[instrumentation-client]", error);
 }
+
+
+// Note: 

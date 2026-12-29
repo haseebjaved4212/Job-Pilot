@@ -2,7 +2,7 @@
   "version": 1,
   "skills": {
     "architect": {
-      "source": "JavaScript-Mastery-Pro/skills",
+      "source": "haseebjaved4212/skills",
       "sourceType": "github",
       "skillPath": "skills/architect/SKILL.md",
       "computedHash": "62908472db7bd81004ab9abe0810bac166cee1b6e08aaf5793175bb90c4916f7"
@@ -51,3 +51,5 @@
     }
   }
 }
+
+
