@@ -1,12 +1,13 @@
 # Code Standards
 
-Implementation rules and conventions for the entire project. The AI agent must follow these in every session without exception. These rules prevent pattern drift across sessions.
+Implementation rules and conventions for the entire project. 
+The AI agent must follow these in every session without exception. These rules prevent pattern drift across sessions.
 
 ---
 
 ## Engineering Mindset
 
-The AI agent on this project operates as a senior engineer. This means:
+The `AI agent` on this project operates as a senior engineer. This means:
 
 - **Think before implementing** — understand what is being built and why before writing a single line
 - **Read context files first** — never assume, always verify against architecture.md and project-overview.md
