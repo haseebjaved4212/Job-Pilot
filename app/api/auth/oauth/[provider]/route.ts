@@ -1,3 +1,11 @@
+/**
+ * Dynamic OAuth PKCE initiator route (`/api/auth/oauth/[provider]`).
+ *
+ * Supports `"google"` and `"github"` providers via InsForge Auth.
+ *
+ * @module app/api/auth/oauth/[provider]/route
+ */
+
 import { NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@insforge/sdk/ssr";
 
@@ -10,6 +18,18 @@ type RouteContext = {
   }>;
 };
 
+/**
+ * Starts the OAuth PKCE sign-in flow for the requested provider (`GET /api/auth/oauth/[provider]`).
+ *
+ * Validates the provider against the allowlist, requests an authorization URL
+ * and PKCE code verifier from InsForge, stores the verifier in a 10-minute
+ * HTTP-only cookie (`jobpilot_oauth_code_verifier`), and redirects to the
+ * provider. Redirects back to `/login?error=provider|oauth` on failure.
+ *
+ * @param request - Incoming OAuth initiation request.
+ * @param context - Dynamic route params containing the OAuth `provider` slug.
+ * @returns Redirect response to the OAuth provider or `/login` on error.
+ */
 export async function GET(
   request: NextRequest,
   context: RouteContext,

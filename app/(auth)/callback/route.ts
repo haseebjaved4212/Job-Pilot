@@ -1,3 +1,13 @@
+/**
+ * OAuth PKCE callback route handler (`/callback`).
+ *
+ * Exchanges the provider's `insforge_code` and stored PKCE code verifier for
+ * InsForge session tokens, sets HTTP-only auth cookies, and redirects to
+ * `/dashboard` (complete profile) or `/profile` (incomplete profile).
+ *
+ * @module app/(auth)/callback/route
+ */
+
 import { NextRequest, NextResponse } from "next/server";
 import {
   clearAuthCookies,
@@ -11,6 +21,13 @@ type ProfileCompletionRow = {
   is_complete: boolean | null;
 };
 
+/**
+ * Determines the post-login destination based on whether the user's profile is complete.
+ *
+ * @param userId - Authenticated user ID.
+ * @param accessToken - Freshly exchanged InsForge access token.
+ * @returns `"/dashboard"` when `is_complete` is `true`, otherwise `"/profile"`.
+ */
 async function getRedirectPath(userId: string, accessToken: string): Promise<string> {
   const insforge = createServerClient({ accessToken });
   const { data, error } = await insforge.database
@@ -26,6 +43,16 @@ async function getRedirectPath(userId: string, accessToken: string): Promise<str
   return "/dashboard";
 }
 
+/**
+ * Handles the OAuth redirect callback (`GET /callback`).
+ *
+ * Clears the temporary `jobpilot_oauth_code_verifier` cookie in all branches.
+ * On missing/invalid params or exchange failure, clears auth cookies and
+ * redirects to `/login?error=callback`.
+ *
+ * @param request - Incoming redirect request with `insforge_code` or `error` query params.
+ * @returns Redirect response to `/dashboard`, `/profile`, or `/login?error=callback`.
+ */
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const loginUrl = new URL("/login", request.url);
 

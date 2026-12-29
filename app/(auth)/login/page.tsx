@@ -1,3 +1,9 @@
+/**
+ * Public OAuth sign-in page (`/login`).
+ *
+ * @module app/(auth)/login/page
+ */
+
 import { redirect } from "next/navigation";
 
 import { LoginCard } from "@/components/auth/LoginCard";
@@ -11,6 +17,12 @@ type LoginPageProps = {
   }>;
 };
 
+/**
+ * Renders the Google/GitHub sign-in card, or redirects already-authenticated
+ * users to their post-login destination (`/dashboard` or `/profile`).
+ *
+ * @param props.searchParams - Route query params; reads optional `error` code.
+ */
 export default async function LoginPage({ searchParams }: LoginPageProps) {
   const user = await getCurrentUser();
 

@@ -1,3 +1,9 @@
+/**
+ * Public marketing homepage (`/`).
+ *
+ * @module app/page
+ */
+
 import { CTASection } from "@/components/homepage/CTASection";
 import { Features } from "@/components/homepage/Features";
 import { Hero } from "@/components/homepage/Hero";
@@ -9,6 +15,10 @@ import { Navbar } from "@/components/layout/Navbar";
 const dividerClassName =
   "landing-divider mx-auto h-10 max-w-[1440px] border-x border-border bg-surface";
 
+/**
+ * Renders the public landing page composed of hero, workflow, features,
+ * success story, CTA, and footer sections.
+ */
 export default function HomePage() {
   return (
     <>
