@@ -1,3 +1,9 @@
+/**
+ * Back navigation and external apply actions for `/find-jobs/[id]`.
+ *
+ * @module components/job-details/JobActions
+ */
+
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
@@ -8,6 +14,10 @@ type Props = {
   showApplyButton?: boolean;
 };
 
+/**
+ * Conditionally renders the "Back to Jobs" link and/or the full-width
+ * "Apply Now" button (falling back to `/find-jobs` when no apply URL exists).
+ */
 export function JobActions({
   applyUrl,
   company,

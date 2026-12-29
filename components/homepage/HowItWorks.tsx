@@ -1,3 +1,9 @@
+/**
+ * Three-step workflow section displayed on the marketing homepage.
+ *
+ * @module components/homepage/HowItWorks
+ */
+
 import Image from "next/image";
 
 const workflowItems = [
@@ -18,6 +24,7 @@ const workflowItems = [
   },
 ];
 
+/** Renders the workflow overview alongside the matched-jobs list preview image. */
 export function HowItWorks() {
   return (
     <section className="px-4 sm:px-6 lg:px-8">

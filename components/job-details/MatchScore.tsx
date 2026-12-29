@@ -1,3 +1,9 @@
+/**
+ * AI match reasoning and skill-gap breakdown for `/find-jobs/[id]`.
+ *
+ * @module components/job-details/MatchScore
+ */
+
 import { Check, Sparkles, X } from "lucide-react";
 
 type Props = {
@@ -6,6 +12,7 @@ type Props = {
   missingSkills: string[];
 };
 
+/** Renders a matched (green check) or missing (accent cross) skill pill. */
 function SkillBadge({
   skill,
   type,
@@ -29,6 +36,7 @@ function SkillBadge({
   );
 }
 
+/** Displays GPT-4o's match rationale alongside matched and missing skill badges. */
 export function MatchScore({ matchReason, matchedSkills, missingSkills }: Props) {
   return (
     <>

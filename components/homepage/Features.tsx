@@ -1,3 +1,9 @@
+/**
+ * Features split-panel section displayed on the marketing homepage.
+ *
+ * @module components/homepage/Features
+ */
+
 import Image from "next/image";
 
 const featureItems = [
@@ -18,6 +24,7 @@ const featureItems = [
   },
 ];
 
+/** Renders the agent log preview alongside the core feature highlights. */
 export function Features() {
   return (
     <section className="px-4 sm:px-6 lg:px-8">

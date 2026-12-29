@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * Action button that triggers on-demand company research for a saved job.
+ *
+ * @module components/job-details/ResearchCompanyButton
+ */
+
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Search } from "lucide-react";
@@ -10,6 +16,12 @@ type Props = {
   jobId: string;
 };
 
+/**
+ * Calls `POST /api/agent/research` with `{ jobId }`, shows inline error/success
+ * feedback, and refreshes the current route once the dossier is saved.
+ *
+ * @param props.jobId - UUID of the saved job to research.
+ */
 export function ResearchCompanyButton({ jobId }: Props) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);

@@ -1,6 +1,13 @@
+/**
+ * Above-the-fold hero section for the marketing homepage.
+ *
+ * @module components/homepage/Hero
+ */
+
 import Image from "next/image";
 import Link from "next/link";
 
+/** Renders the main value proposition, sign-in CTAs, and dashboard preview image. */
 export function Hero() {
   return (
     <section className="px-4 pt-8 sm:px-6 sm:pt-10 lg:px-8">

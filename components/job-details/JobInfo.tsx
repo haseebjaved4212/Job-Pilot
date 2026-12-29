@@ -1,3 +1,9 @@
+/**
+ * Job header and metadata summary cards for `/find-jobs/[id]`.
+ *
+ * @module components/job-details/JobInfo
+ */
+
 import Link from "next/link";
 import {
   BriefcaseBusiness,
@@ -23,6 +29,7 @@ type Props = {
   job: Job;
 };
 
+/** Converts raw job type strings (e.g. `"full_time"`) into title case. */
 function formatJobType(jobType: string | null): string {
   if (!jobType) return "—";
 
@@ -35,6 +42,7 @@ function formatJobType(jobType: string | null): string {
     .join(" ");
 }
 
+/** Renders a single metadata summary card (salary, location, job type, or date found). */
 function InfoCard({ item }: { item: InfoItem }) {
   const Icon = item.icon;
 
@@ -57,6 +65,7 @@ function InfoCard({ item }: { item: InfoItem }) {
   );
 }
 
+/** Displays the job title, company, match score pill, external link, and key metadata grid. */
 export function JobInfo({ job }: Props) {
   const company = job.company ?? "Unknown company";
   const matchScore = job.match_score ?? 0;

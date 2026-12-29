@@ -1,3 +1,12 @@
+/**
+ * Company research dossier section displayed on `/find-jobs/[id]`.
+ *
+ * Renders the saved {@link CompanyResearchDossier} when available, or an empty
+ * state with {@link ResearchCompanyButton} to trigger on-demand research.
+ *
+ * @module components/job-details/CompanyResearch
+ */
+
 import Link from "next/link";
 import type { ComponentType } from "react";
 import {
@@ -29,6 +38,7 @@ type SectionProps = {
   variant?: "accent" | "success" | "info";
 };
 
+/** Maps section badge variants to Tailwind background and text token classes. */
 function getIconClasses(variant: SectionProps["variant"]): string {
   if (variant === "success") {
     return "bg-success-lightest text-success";
@@ -41,6 +51,7 @@ function getIconClasses(variant: SectionProps["variant"]): string {
   return "bg-accent-muted text-accent";
 }
 
+/** Renders a titled bulleted card for one section of the company research dossier. */
 function ResearchList({ title, items, icon: Icon, variant }: SectionProps) {
   if (items.length === 0) return null;
 
@@ -68,6 +79,7 @@ function ResearchList({ title, items, icon: Icon, variant }: SectionProps) {
   );
 }
 
+/** Renders extracted company technologies as pill tags. */
 function TechStack({ items }: { items: string[] }) {
   if (items.length === 0) return null;
 
@@ -91,6 +103,7 @@ function TechStack({ items }: { items: string[] }) {
   );
 }
 
+/** Renders clickable external links for the pages cited during research. */
 function Sources({ sources }: { sources: string[] }) {
   if (sources.length === 0) return null;
 
@@ -116,6 +129,10 @@ function Sources({ sources }: { sources: string[] }) {
   );
 }
 
+/**
+ * Displays the AI-generated company briefing or prompts the user to run
+ * company research for the specified job.
+ */
 export function CompanyResearch({ company, jobId, research }: Props) {
   const hasResearch = research !== null;
 

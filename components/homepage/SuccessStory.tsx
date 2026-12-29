@@ -1,5 +1,12 @@
+/**
+ * Testimonial section displayed on the marketing homepage.
+ *
+ * @module components/homepage/SuccessStory
+ */
+
 import Image from "next/image";
 
+/** Renders the featured user quote and author attribution on `/`. */
 export function SuccessStory() {
   return (
     <section className="px-4 sm:px-6 lg:px-8">

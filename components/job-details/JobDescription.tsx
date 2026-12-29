@@ -1,3 +1,9 @@
+/**
+ * Structured job description card for `/find-jobs/[id]`.
+ *
+ * @module components/job-details/JobDescription
+ */
+
 import { FileText } from "lucide-react";
 import Link from "next/link";
 
@@ -15,6 +21,7 @@ type BulletSection = {
   items: string[];
 };
 
+/** Detects preview descriptions truncated with a trailing ellipsis (`…` or `...`). */
 function isTruncatedPreview(description: string | null): boolean {
   if (!description) return false;
 
@@ -22,6 +29,7 @@ function isTruncatedPreview(description: string | null): boolean {
   return trimmed.endsWith("…") || trimmed.endsWith("...");
 }
 
+/** Renders a bulleted description section, omitting it when `items` is empty. */
 function BulletList({ section }: { section: BulletSection }) {
   if (section.items.length === 0) return null;
 
@@ -39,6 +47,10 @@ function BulletList({ section }: { section: BulletSection }) {
   );
 }
 
+/**
+ * Renders the role overview, structured bullet sections, and a link to the
+ * original posting when the job board description appears truncated.
+ */
 export function JobDescription({
   aboutRole,
   responsibilities,

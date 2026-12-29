@@ -1,5 +1,12 @@
+/**
+ * Bottom call-to-action band displayed on the marketing homepage.
+ *
+ * @module components/homepage/CTASection
+ */
+
 import Link from "next/link";
 
+/** Renders the closing headline and sign-in action links on `/`. */
 export function CTASection() {
   return (
     <section className="px-4 pb-8 sm:px-6 sm:pb-10 lg:px-8">
