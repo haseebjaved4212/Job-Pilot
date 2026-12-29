@@ -1,3 +1,9 @@
+/**
+ * OAuth sign-in card rendered on `/login`.
+ *
+ * @module components/auth/LoginCard
+ */
+
 import { GitBranch, Globe, ShieldCheck } from "lucide-react";
 
 const errorMessages: Record<string, string> = {
@@ -10,6 +16,12 @@ type Props = {
   error?: string;
 };
 
+/**
+ * Displays Google and GitHub OAuth sign-in actions alongside an optional
+ * error banner mapped from the `error` query parameter.
+ *
+ * @param props.error - Optional error key (`"callback"`, `"oauth"`, or `"provider"`).
+ */
 export function LoginCard({ error }: Props) {
   const message = error ? errorMessages[error] : null;
 

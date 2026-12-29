@@ -1,3 +1,9 @@
+/**
+ * Four-card KPI summary strip displayed at the top of `/dashboard`.
+ *
+ * @module components/dashboard/StatsBar
+ */
+
 import { TrendingUp } from "lucide-react";
 
 type Props = {
@@ -13,6 +19,10 @@ type StatCard = {
   trendLabel: string;
 };
 
+/**
+ * Renders summary cards for total jobs found, average match rate,
+ * companies researched, and jobs discovered this week.
+ */
 export function StatsBar({
   totalJobs,
   avgMatchRate,

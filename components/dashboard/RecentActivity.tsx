@@ -1,3 +1,9 @@
+/**
+ * Recent job discovery and company research activity feed for `/dashboard`.
+ *
+ * @module components/dashboard/RecentActivity
+ */
+
 type ActivityType = "job_found" | "researched";
 
 type ActivityItem = {
@@ -11,6 +17,7 @@ type Props = {
   items: ActivityItem[];
 };
 
+/** Renders a color-coded status dot matching the activity entry type. */
 function ActivityDot({ type }: { type: ActivityType }) {
   if (type === "job_found") {
     return (
@@ -38,6 +45,12 @@ function ActivityDot({ type }: { type: ActivityType }) {
   );
 }
 
+/**
+ * Displays up to the most recent job search and company research events,
+ * or an empty-state prompt when no activity exists yet.
+ *
+ * @param props.items - Ordered activity entries with relative timestamps.
+ */
 export function RecentActivity({ items }: Props) {
   return (
     <div className="rounded-2xl border border-border bg-surface p-6 shadow-card">

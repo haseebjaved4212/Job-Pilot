@@ -1,3 +1,9 @@
+/**
+ * Tabular listing of discovered and saved jobs with links to `/find-jobs/[id]`.
+ *
+ * @module components/find-jobs/JobsTable
+ */
+
 import Link from "next/link";
 import { Building2 } from "lucide-react";
 
@@ -9,6 +15,7 @@ type Props = {
   isLoading?: boolean;
 };
 
+/** Renders a compact progress bar and color-coded percentage for a job's match score. */
 function MatchScoreBar({ score }: { score: number }) {
   const fillColor = getMatchScoreColor(score);
   const textColor = getMatchScoreTextColor(score);
@@ -26,6 +33,7 @@ function MatchScoreBar({ score }: { score: number }) {
   );
 }
 
+/** Renders a pill badge identifying whether a job came from search or a direct URL. */
 function SourceBadge({ source }: { source: string }) {
   if (source === "search") {
     return (
@@ -41,6 +49,13 @@ function SourceBadge({ source }: { source: string }) {
   );
 }
 
+/**
+ * Displays saved jobs with company, title, match score, salary, source, and
+ * relative date found, or an empty state when no records match.
+ *
+ * @param props.jobs - Page of job records to render.
+ * @param props.isLoading - Reduces table opacity while a refresh fetch is in flight.
+ */
 export function JobsTable({ jobs, isLoading = false }: Props) {
   if (jobs.length === 0 && !isLoading) {
     return (

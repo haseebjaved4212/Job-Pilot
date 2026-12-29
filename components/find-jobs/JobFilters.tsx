@@ -1,8 +1,17 @@
 "use client";
 
+/**
+ * Search, match-threshold filter, and sort controls for saved jobs.
+ *
+ * @module components/find-jobs/JobFilters
+ */
+
 import { Search, ChevronDown } from "lucide-react";
 
+/** Match score filter options (`high`/`low` split at `MATCH_THRESHOLD`). */
 export type MatchFilter = "all" | "high" | "low";
+
+/** Sort orders supported by `GET /api/jobs`. */
 export type SortOption = "score" | "newest" | "oldest";
 
 type Props = {
@@ -26,6 +35,9 @@ const SORT_LABELS: Record<SortOption, string> = {
   oldest: "Oldest",
 };
 
+/**
+ * Renders the company/role text filter, match-tier dropdown, and sort dropdown.
+ */
 export function JobFilters({
   search,
   onSearchChange,

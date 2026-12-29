@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * Recharts visualizations rendered on the protected `/dashboard` page.
+ *
+ * @module components/dashboard/AnalyticsCharts
+ */
+
 import {
   AreaChart,
   Area,
@@ -17,6 +23,11 @@ type MatchBucket = { range: string; count: number };
 
 const AXIS_STYLE = { fill: "#9CA3AF", fontSize: 12 };
 
+/**
+ * Bar chart showing daily company research counts over the past 7 days.
+ *
+ * @param props.data - Ordered weekday buckets with counts.
+ */
 export function CompanyResearchChart({ data }: { data: DayCount[] }) {
   return (
     <div className="rounded-2xl border border-border bg-surface p-6 shadow-card">
@@ -67,6 +78,11 @@ export function CompanyResearchChart({ data }: { data: DayCount[] }) {
   );
 }
 
+/**
+ * Area chart showing daily discovered job counts over the past 7 days.
+ *
+ * @param props.data - Ordered weekday buckets with counts.
+ */
 export function JobsOverTimeChart({ data }: { data: DayCount[] }) {
   return (
     <div className="rounded-2xl border border-border bg-surface p-6 shadow-card">
@@ -133,6 +149,11 @@ export function JobsOverTimeChart({ data }: { data: DayCount[] }) {
   );
 }
 
+/**
+ * Bar chart showing all-time job counts grouped into match score buckets (50–100%).
+ *
+ * @param props.data - Score range buckets with counts.
+ */
 export function MatchDistributionChart({ data }: { data: MatchBucket[] }) {
   return (
     <div className="rounded-2xl border border-border bg-surface p-6 shadow-card">

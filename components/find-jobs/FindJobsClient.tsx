@@ -1,5 +1,14 @@
 "use client";
 
+/**
+ * Interactive client container for the `/find-jobs` page.
+ *
+ * Coordinates live job discovery (`POST /api/agent/find`) with server-backed
+ * filtering, sorting, and pagination (`GET /api/jobs`).
+ *
+ * @module components/find-jobs/FindJobsClient
+ */
+
 import { useState, useEffect, useCallback } from "react";
 
 import { SearchControls } from "@/components/find-jobs/SearchControls";
@@ -15,6 +24,13 @@ type Props = {
   initialTotalCount: number;
 };
 
+/**
+ * Manages search execution, filter state, pagination, and Adzuna attribution
+ * for the saved jobs table.
+ *
+ * @param props.initialJobs - Server-rendered first page of saved jobs.
+ * @param props.initialTotalCount - Total matching job count from SSR.
+ */
 export function FindJobsClient({ initialJobs, initialTotalCount }: Props) {
   const [jobs, setJobs] = useState<Job[]>(initialJobs);
   const [totalCount, setTotalCount] = useState(initialTotalCount);

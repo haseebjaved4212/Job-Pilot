@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * Job title and location search form that triggers AI discovery runs.
+ *
+ * @module components/find-jobs/SearchControls
+ */
+
 import { Search, Loader2 } from "lucide-react";
 import { useState } from "react";
 
@@ -9,6 +15,10 @@ type Props = {
   successMessage: string | null;
 };
 
+/**
+ * Captures a target job title and optional location, invokes `onSearch`, and
+ * displays the latest status or match summary banner below the form.
+ */
 export function SearchControls({ onSearch, isSearching, successMessage }: Props) {
   const [jobTitle, setJobTitle] = useState("");
   const [location, setLocation] = useState("");

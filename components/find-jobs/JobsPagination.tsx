@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * Ellipsis-aware pagination controls for the saved jobs table.
+ *
+ * @module components/find-jobs/JobsPagination
+ */
+
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type Props = {
@@ -9,6 +15,10 @@ type Props = {
   onPageChange: (page: number) => void;
 };
 
+/**
+ * Renders result counts, previous/next buttons, and compact page selectors.
+ * Returns `null` when `totalCount` is `0`.
+ */
 export function JobsPagination({ currentPage, totalCount, pageSize, onPageChange }: Props) {
   const totalPages = Math.ceil(totalCount / pageSize);
   const from = (currentPage - 1) * pageSize + 1;
