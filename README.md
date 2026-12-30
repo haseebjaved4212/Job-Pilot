@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/readme/jobpilot-banner.jpg" alt="JobPilot — AI-Powered Job Search, Resume Builder & Company Research" width="100%" />
+  <img src="public/readme/jobPilot-banner.png" alt="JobPilot — AI-Powered Job Search, Resume Builder & Company Research" width="100%" />
 
   <br />
   <br />
